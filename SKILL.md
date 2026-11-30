@@ -24,6 +24,7 @@ The skill's job is UI design: input is a screenshot or a description, output is 
 5. Mockup CSS classes carry a unique prefix (the old one had `gt-`) so they never cross demo sections.
 6. Before starting work, the host entry must contain `import 'likvid-ui/theme.css'` — tokens and the `html` background come from there; overrides go in a separate stylesheet imported below theme.css (it sits in an `@layer`, unlayered styles always beat it).
 7. Wherever the widget radius is used, `corner-shape: squircle !important;` stands there without exceptions. End of build: the count of `corner-shape` declarations equals the count of widget-radius sites; a mismatch means the mockup is not done.
+8. Navigation lists: `NavListPanel` for a navigation stage (rows leave with the transition), `LiquidNavListPanel` for a panel that lives across steps; full rules in `references/kit-rules.md`, "Navigation lists".
 
 ## Structure
 

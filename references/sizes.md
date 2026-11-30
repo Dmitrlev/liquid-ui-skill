@@ -16,6 +16,7 @@ The numbers are taken from the kit (`likvid-ui`) and the mockups. Spacing betwee
 - round icon buttons in the header — 40px
 - big circles ("History"/"Saved") — 64px
 - icons in buttons/tabs — 18–20px, inside a big circle — 24px
+- canonical toolbar (Apple scale, see kit-rules «toolbar»): icons 32px, slice/shell min-height 64px, rhythm 32px, flanking standalone circles 64px; compact scale only when row content forces it
 - a `NavBarBase` item icon — 1.75rem (kit)
 
 ## Component sizes
