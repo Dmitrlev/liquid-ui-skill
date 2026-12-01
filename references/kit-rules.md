@@ -1,5 +1,21 @@
 # Kit rules and code style for mockups
 
+## Rules map (keywords -> section)
+
+| Keywords | Section |
+|---|---|
+| surface, glass, hierarchy, plain | Surfaces |
+| nested accent, liquid inside liquid | Nested accent |
+| toolbar, icon buttons, group | Icon-button group |
+| accent, submit, palette | Accent — from the original |
+| no liquid on white, white surface | No liquid on white |
+| nav lists, navigation stage, living panel, NavListPanel | Navigation lists |
+| input, form, field, placeholder, caption, hint, grouping, value row | `references/inputs.md` |
+| radius law, squircle, corner-shape, widget | Kit CSS rules, layout.md |
+| react, code style, keys, memo | React style |
+| responsive, 720px | Responsive |
+
+
 ## Surfaces: what is liquid and what is not
 
 Components prefixed with `Liquid*` (`LiquidButton`, `LiquidContainer`, `LiquidRadio`, `NavBarBase`) are accents. They stand in meaningful places — actions, selection, navigation, key cards. "Liquid everywhere" means "liquid nowhere": when every surface is glass, none of them stands out.
@@ -110,59 +126,12 @@ Rules:
 7. Metrics: icons drawn at 1.25rem inside a 1.5rem box, row labels and trailing text 1rem (lib typography); real controls keep ≥44px touch targets.
 8. The widget-radius law applies to the card, the rows and the glass shell: `--likvid-radius-widget` always comes with `corner-shape: squircle !important`.
 
-### Inputs: liquid only in accent spots
+### Inputs and forms
 
-Top rule: liquid (the glass capsule) is for ACCENT inputs only — a page
-search, the single focus field of a screen. A regular form is built as a
-regular block: a white surface with the same shape logic as white cards;
-glass inside a form is not the default.
-
-#### Assembly: wrapper + bare input, no ready-made component
-
-The skill does NOT hand out a ready input component — the variation space
-is too large. An input is assembled:
-
-1. Wrapper — `LiquidContainer.label` (glass, pill) for an accent field, or
-   a white surface with the same radius logic for a regular form.
-2. Inside — a bare native `<input>`: no background, no border, no
-   outline; width 100%; font-size 1rem; color inherit.
-
-Liquid wrapper styles: padding `0.875rem 1rem`, `cursor: text`, press
-`scale(1.025)` with `0.1s ease-in-out` (the kit press law for inputs).
-
-#### Placeholder vs caption
-
-- the field's placeholder answers "what to enter here" — short and to the
-  point ("Surname", "E-mail"), the iOS way;
-- the caption below only explains "what to provide / why"; it never
-  duplicates the placeholder and never stretches into an essay — one
-  short line;
-- a short placeholder plus a short caption beats long text in both places;
-- typographic contrast does the separating: the caption is one step HEAVIER
-  than body (weight 500), the placeholder is one step LIGHTER (weight 300)
-  and slightly transparent — the two texts never compete.
-
-#### Hint caption — iOS pattern (as on the reference photo)
-
-- every hint sits BELOW its field, in gray letters (0.8125rem, muted, weight 500);
-- captions never go above the field; nothing is written above it.
-
-#### Grouping — rare, just keep it in mind
-
-- semantically close fields may be merged into ONE white shell (or glass,
-  when the whole group sits in an accent zone);
-- rows inside are ordinary label wrappers separated by inset hairline
-  dividers (the iOS grouped-card look);
-- a group holds 2–4 fields — no more;
-- shape law: ONE field — pill; TWO or more — widget
-  (`corner-shape: squircle !important` per the general law);
-- the grouped shell carries extra air at its edges: the FIRST row gets extra
-  top padding, the LAST row extra bottom padding (the iOS grouped-shell look).
-
-#### Value row
-
-A label wrapper may hold not only an input but a row: caption on the left,
-value on the right ("birthday → Set") — for pickers, dates and the like.
+Inputs are assembled from the wrapper (liquid only in accent spots), one
+text per row (placeholder only), and a group gets ONE shared caption under
+the shell. Full canon with weights, grouping and the value row:
+`references/inputs.md`.
 
 ## Kit CSS rules (full contract — `/workspace/.zcode/skills/likvid-glaz/references/`)
 

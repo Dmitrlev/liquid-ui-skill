@@ -1,6 +1,6 @@
 ---
 name: liquid-ui-skill
-description: "Use when asked to build «ликвид глаз» (liquid glass): a mockup, component or page in this style from the likvid-ui component kit."
+description: "Use when asked to build «ликвид глаз» (liquid glass): a mockup, component or page in this style from the likvid-ui component kit — containers, buttons, nav, input and form fields."
 ---
 
 # liquid-ui-skill — mockups by the rules
@@ -12,7 +12,7 @@ The skill's job is UI design: input is a screenshot or a description, output is 
 1. **Intake.** Parse the input: screenshot/description. List the blocks top to bottom (header, navigation, content, footer), the style, the accent color, the interactivity. If the screenshot leaves anything ambiguous — decide in favor of a "live" prototype: tabs and buttons switch, counters work.
 2. **Read `references/protocol.md`** — where the files live, how replace-to-the-root works, how not to break the wiring.
 3. **Read `references/kit-rules.md`** — kit rules and code style for the mockup.
-4. **Read `references/layout.md`, `references/sizes.md` and `references/anatomy.md`** — layout, metrics and patterns: what is liquid, what is regular.
+4. **Read `references/layout.md`, `references/sizes.md`, `references/anatomy.md` and `references/inputs.md`** — layout, metrics, patterns, and the input/form canon.
 5. **Build the mockup.** Write `Mockup.css` first (name all styles with a fresh prefix), then `icons.tsx`, then `Mockup.tsx`. Write one file at a time, never rewriting a finished one.
 
 ## Iron rules
@@ -25,7 +25,7 @@ The skill's job is UI design: input is a screenshot or a description, output is 
 6. Before starting work, the host entry must contain `import 'likvid-ui/theme.css'` — tokens and the `html` background come from there; overrides go in a separate stylesheet imported below theme.css (it sits in an `@layer`, unlayered styles always beat it).
 7. Wherever the widget radius is used, `corner-shape: squircle !important;` stands there without exceptions. End of build: the count of `corner-shape` declarations equals the count of widget-radius sites; a mismatch means the mockup is not done.
 8. Navigation lists: `NavListPanel` for a navigation stage (rows leave with the transition), `LiquidNavListPanel` for a panel that lives across steps; full rules in `references/kit-rules.md`, "Navigation lists".
-9. Inputs: assemble from a wrapper + bare input (no ready-made component); liquid only in accent spots (page search), regular forms are white; hint under the field, short; 2–4 grouped fields get a widget shell. Full rules in `references/kit-rules.md`, "Inputs".
+9. Inputs: assemble from a wrapper + bare input (no ready-made component); liquid only in accent spots (page search), regular forms are white; one text per row (placeholder only); a single field gets one short caption below, a group gets ONE shared caption under the shell; 2–4 grouped fields get a widget shell. Full canon: `references/inputs.md`.
 
 ## Structure
 
