@@ -25,7 +25,7 @@ The skill's job is UI design: input is a screenshot or a description, output is 
 6. Before starting work, the host entry must contain `import 'likvid-ui/theme.css'` — tokens and the `html` background come from there; overrides go in a separate stylesheet imported below theme.css (it sits in an `@layer`, unlayered styles always beat it).
 7. Wherever the widget radius is used, `corner-shape: squircle !important;` stands there without exceptions. End of build: the count of `corner-shape` declarations equals the count of widget-radius sites; a mismatch means the mockup is not done.
 8. Navigation lists: `NavListPanel` for a navigation stage (rows leave with the transition), `LiquidNavListPanel` for a panel that lives across steps; full rules in `references/kit-rules.md`, "Navigation lists".
-9. Inputs: assemble from a wrapper + bare input (no ready-made component); liquid only in accent spots (page search), regular forms are white; one text per row (placeholder only); a single field gets one short caption below, a group gets ONE shared caption under the shell; 2–4 grouped fields get a widget shell. Full canon: `references/inputs.md`.
+9. Inputs: assemble from a wrapper + bare input (no ready-made component); paddings live on the INPUT, never on the wrapper; liquid only in accent spots, regular forms are white; one text per row (placeholder only); every field and every group gets a SHORT caption below (a group — one shared); validation is red text under the row text, aligned with it; dividers are inset on both sides; press scales the shell (a group scales as one card); 2–4 fields per widget group. Full canon: `references/inputs.md`.
 
 ## Structure
 

@@ -19,8 +19,17 @@ is too large. An input is assembled:
 2. Inside — a bare native `<input>`: no background, no border, no
    outline; width 100%; font-size 1rem; color inherit.
 
-Liquid wrapper styles: padding `0.875rem 1rem`, `cursor: text`, press
-`scale(1.025)` with `0.1s ease-in-out` (the kit press law for inputs).
+Paddings live on the INNER input, never on the wrapper: the input element
+itself carries `padding: 0.875rem 1rem`. With the padding on the wrapper the
+capsule edges are not part of the input's hit area — the user cannot tap the
+very edge; the innermost element must own the padding. The wrapper keeps only
+the shape, background and `cursor: text`.
+
+Press scales the SHELL, never the text node inside: `scale(1.025)` for a
+single-field pill/label, `scale(1.02)` for a grouped shell (large surface —
+smaller amplitude), `0.1s ease-in-out` (the kit press law for inputs). A
+grouped card scales as ONE card — rows move with it, a pressed row must not
+jump inside a static shell.
 
 ## Placeholder vs caption
 
@@ -36,7 +45,8 @@ Liquid wrapper styles: padding `0.875rem 1rem`, `cursor: text`, press
 
 ## Hint caption — iOS pattern (as on the reference photo)
 
-- every hint sits BELOW its field, in gray letters (0.8125rem, muted, weight 500);
+- every hint sits BELOW its field, in gray letters (0.8125rem, muted, weight 500),
+  aligned with the input text column (inset by the input's horizontal padding);
 - captions never go above the field; nothing is written above it.
 
 ## Grouping — rare, just keep it in mind
@@ -49,12 +59,26 @@ Liquid wrapper styles: padding `0.875rem 1rem`, `cursor: text`, press
 - shape law: ONE field — pill; TWO or more — widget
   (`corner-shape: squircle !important` per the general law);
 - the grouped shell carries extra air at its edges: the FIRST row gets extra
-  top padding, the LAST row extra bottom padding (the iOS grouped-shell look).
+  top padding, the LAST row extra bottom padding (the iOS grouped-shell look);
+- dividers are inset on BOTH sides by exactly the input's horizontal padding —
+  equal gaps left and right, never running to the shell edge
+  (`left: 1rem; right: 1rem` or the padding value in use).
 
 ## Value row
 
 A label wrapper may hold not only an input but a row: caption on the left,
 value on the right ("birthday → Set") — for pickers, dates and the like.
+
+## Validation
+
+- validation text ("Required", "Invalid e-mail") sits directly under the
+  row's TEXT — aligned with the input's text column (the same horizontal
+  inset as the placeholder), no extra offset;
+- color `#c62828`, size `0.8125rem`, weight 500;
+- a field may add a `1px solid #c62828` border for a strong error; the red
+  text under the text column remains the primary signal;
+- inside a group, per-row validation lives under its own row text; the
+  group's shared caption still sits below the whole shell.
 
 ## One text per row
 
@@ -65,11 +89,15 @@ value on the right ("birthday → Set") — for pickers, dates and the like.
 
 ## Captions: single field — one below, a group — one shared
 
-- a single field gets at most ONE hint caption under it;
-- a grouped shell (2-4 fields) gets EXACTLY ONE common caption under the
-  whole shell, explaining the group as a whole;
-- rows inside a group carry no captions at all — only their placeholders;
-  no captions between rows; nothing above any field.
+- a single field ALWAYS gets one short caption under it — it is easy to
+  invent: say what to provide and why ("Как в паспорте", "Из профиля");
+- a grouped shell (2-4 fields) ALWAYS gets EXACTLY ONE common caption under
+  the whole shell, explaining the group as a whole;
+- captions align with the input text column — slightly right of the shell
+  edge, inset by the input's horizontal padding;
+- rows inside a group carry no captions — only their placeholders; the ONLY
+  text under a row is a validation message (see Validation);
+- nothing above any field.
 
 Well-formed group:
 
