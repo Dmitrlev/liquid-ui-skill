@@ -26,6 +26,24 @@ If `TestSection` ever points to a different path — fix the reference, do not m
 - **Mockup sections** — as on the input: header, modes, panel, footer. DOM order = order on the screenshot.
 - **Interactivity** — minimally alive: `useState` for the selected tab/mode, `maxLength` plus a counter for inputs, a swap button that exchanges the selection. Data stubs are file-level constants.
 
+## Visual verification — mandatory
+
+A mockup is NOT done until it has been rendered and looked at.
+
+1. Start the host (`cd /workspace/likvid-ui_dev && yarn dev --port 3001 &`) or serve the built `dist` with any static server.
+2. Screenshot the real page with headless chromium at TWO widths — desktop and mobile:
+   ```bash
+   chromium --headless=new --disable-gpu --no-sandbox --hide-scrollbars \
+     --window-size=1280,1600 --virtual-time-budget=6000 \
+     --screenshot=/tmp/<mockup-id>-desktop.png "http://127.0.0.1:3001/#/<route>"
+   chromium --headless=new --disable-gpu --no-sandbox --hide-scrollbars \
+     --window-size=375,1400 --virtual-time-budget=6000 \
+     --screenshot=/tmp/<mockup-id>-mobile.png "http://127.0.0.1:3001/#/<route>"
+   ```
+3. Analyze what the screenshot shows against the input: layout order, clipping, overlaps, alignment, spacing, broken states. Fix and re-shoot.
+4. The report ALWAYS carries the screenshot paths (and the images when the report supports them) plus a short "what I see" analysis. If the model cannot read images, attach the paths, state the limitation, and still do the DOM checks as a supplement — never as the replacement.
+5. Kill the server you started (`pkill -f "yarn dev"` or the exact pid).
+
 ## Writing order
 
 CSS → icons → Mockup. That way the component is written already knowing the finished classes, instead of being rewritten after the styling.

@@ -14,6 +14,7 @@ The skill's job is UI design: input is a screenshot or a description, output is 
 3. **Read `references/kit-rules.md`** — kit rules and code style for the mockup.
 4. **Read `references/layout.md`, `references/sizes.md`, `references/anatomy.md` and `references/inputs.md`** — layout, metrics, patterns, and the input/form canon.
 5. **Build the mockup.** Write `Mockup.css` first (name all styles with a fresh prefix), then `icons.tsx`, then `Mockup.tsx`. Write one file at a time, never rewriting a finished one.
+6. **Visual check — mandatory.** Render the real page in a browser (headless chromium is fine), take a screenshot, inspect it against the input, and attach the screenshot path in the report. A DOM check is NOT a substitute for a visual one: the DOM can be perfect while the screen is broken. Procedure and paths: `references/protocol.md`, "Visual verification".
 
 ## Iron rules
 
@@ -26,6 +27,7 @@ The skill's job is UI design: input is a screenshot or a description, output is 
 7. Wherever the widget radius is used, `corner-shape: squircle !important;` stands there without exceptions. End of build: the count of `corner-shape` declarations equals the count of widget-radius sites; a mismatch means the mockup is not done.
 8. Navigation lists: `NavListPanel` for a navigation stage (rows leave with the transition), `LiquidNavListPanel` for a panel that lives across steps; full rules in `references/kit-rules.md`, "Navigation lists".
 9. Inputs: assemble from a wrapper + bare input (no ready-made component); paddings live on the INPUT, never on the wrapper; liquid only in accent spots, regular forms are white; one text per row (placeholder only); every field and every group gets a SHORT caption below (a group — one shared); validation is red text under the row text, aligned with it; dividers are inset on both sides; press scales the shell (a group scales as one card); 2–4 fields per widget group. Full canon: `references/inputs.md`.
+10. Every build finishes with a screenshot-based visual check (desktop + mobile widths), the screenshot saved to a known path and attached to the report; "the DOM is fine" is never the answer.
 
 ## Structure
 
