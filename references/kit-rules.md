@@ -83,7 +83,7 @@ Import the base tokens once, in the app entry — the order does not matter, the
 import 'likvid-ui/theme.css'
 ```
 
-- **Exports:** `likvid-ui` — `LiquidContainer`, `LiquidButton`, `ButtonLoader`, `GrayButton`, `NavBarBase`, `LiquidRadio`, `NavListPanel`, `LiquidNavListPanel` (the middle two need peer `swiper`); `likvid-ui/theme.css` — kit tokens. The kit is React-only: no next entry, no router coupling.
+- **Exports:** `likvid-ui` — `LiquidContainer`, `LiquidButton`, `ButtonLoader`, `GrayButton`, `NavBarBase`, `LiquidRadio`, `NavListPanel`, `LiquidNavListPanel`, `LiquidSelectPanel` (the middle two need peer `swiper`); `likvid-ui/theme.css` — kit tokens. The kit is React-only: no next entry, no router coupling.
 - **Peer deps:** `react >= 18`, `react-dom >= 18`, `swiper >= 11` (only for `NavBarBase`/`LiquidRadio`).
 - **Token bridge:** components consume only `--likvid-*`; `theme.css` derives them from project variables with fallbacks — `--likvid-radius-widget ← --radius-widget (24px)`, `--likvid-radius-pill ← --radius-pull (9999px)`, `--likvid-color-main ← --color-main (#ff0030)` — and sets `--likvid-color-html: #f5f5f5` + the `html` background.
 - **Overriding tokens** — in a separate stylesheet imported below the theme import (or a non-layered `:root` block), never by editing `theme.css`: an unlayered rule always beats the layer. A mockup's local accent still needs the root mirror `--likvid-color-main: var(--color-main)` because the theme computes at `:root`, not inside the mockup subtree.
@@ -99,6 +99,7 @@ import { NavBarBase, LiquidRadio, type I_liquidRadioItem } from 'likvid-ui'
 import { NavListPanel, LiquidNavListPanel,
          type I_navListPanelItem,
          type I_liquidNavListPanelItem } from 'likvid-ui'
+import { LiquidSelectPanel, type I_liquidSelectPanelItem } from 'likvid-ui'
 ```
 
 - `LiquidButton` — pill/widget: `shape="pill"|"widget"`, `variant="glass"|"accent"|"accent-dark"`, `isActive`, `disabled`, `isLoading`, `width="100%"`, `callback`. Polymorphic: `as="a"|"div"|...` (`href` is required for `as="a"`). Icon+label go through `children`, not `title`.
@@ -108,6 +109,7 @@ import { NavListPanel, LiquidNavListPanel,
 - `NavBarBase` — bottom fixed navbar: `tabs: I_mobileNavTab[]` (`{ title, path, icon, isActive, onPress? }`), plus router-agnostic props `pathname?`, `onNavigate?`, `linkComponent?` (default `'a'`; a router app passes `pathname={usePathname()}` + `onNavigate={router.push}` or its own link component). In a mockup only if it is bottom navigation; never in the page flow.
 - `NavListPanel` — regular navigation list (see "Navigation lists" below).
 - `LiquidNavListPanel` — liquid navigation panel (see "Navigation lists" below).
+- `LiquidSelectPanel` — liquid select dropdown: `items: readonly I_liquidSelectPanelItem[]` (`{ value, label }`), `onSelect(value)`, `className?`, `ariaLabel?` (see "Select dropdown" below).
 
 ### Navigation lists: NavListPanel vs LiquidNavListPanel
 
@@ -125,6 +127,18 @@ Rules:
 6. Hover/active feedback follows the input device (`@media (hover: hover)` / `@media (hover: none)`), never the viewport width.
 7. Metrics: icons drawn at 1.25rem inside a 1.5rem box, row labels and trailing text 1rem (lib typography); real controls keep ≥44px touch targets.
 8. The widget-radius law applies to the card, the rows and the glass shell: `--likvid-radius-widget` always comes with `corner-shape: squircle !important`.
+
+### Select dropdown: LiquidSelectPanel
+
+The lib ships a ready dropdown module — `LiquidSelectPanel` (the liquid select / drop panel). It is THE component for a choice-from-a-list scenario: never hand-roll a dropdown list, always take this module from the lib where a select is needed.
+
+Rules:
+1. **A dropdown is for choosing — a pick must happen.** The panel exists to select exactly one value: every row reports through `onSelect(value)`, the host closes the panel on pick and the trigger reflects the chosen value. A dropdown whose options select nothing (decorative, no callback effect) is not a valid use.
+2. **Text only.** Items are `{ value, label }` — no icons, no trailing, no selected/active accent state inside; the only row state is the gray hover/press `var(--likvid-color-gray)` (input-device-media rules as in "Navigation lists" п.6).
+3. **Width — by content.** The shell is `width: max-content` — it hugs its longest label; no fixed width, no min-width (do not add either on the mockup side).
+4. **Position — always absolute against the parent.** The panel is positioned relative to the parent block: the trigger's wrapper is `position: relative`, the panel wrapper is `position: absolute`. Default placement — under the parent block with a small offset (base 8px), never flush to the block edge; the panel floats above the content (z-index above the flow), never pushing layout.
+5. **Trigger — the select's input, styled by context.** The opener is the select field itself (an input-like control showing the current value), and its surface follows where it stands: in a liquid zone — liquid (a `LiquidButton` / glass field per the inputs canon — liquid inputs are for accent fields); in a regular form or on a white surface — WHITE, exactly like a form input (inputs.md: white surface, same radius logic, padding inside the input) — never glass on white ("No liquid on white"). The field ALWAYS carries a chevron arrow indicating it unfolds; the chevron flips (rotate 180°) when the panel is open. Open/closed state is the host's; the panel itself is uncontrolled.
+6. Budget: one open dropdown at a time; the panel is an accent element — not a permanent list (for a permanent choice strip use `LiquidRadio` / `NavListPanel`).
 
 ### Inputs and forms
 
